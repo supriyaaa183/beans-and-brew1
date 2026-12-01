@@ -1,0 +1,872 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Our Coffees | Beans and Brew</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+:root {
+    --coffee-dark: #38271d;
+    --coffee-brown: #70472d;
+    --coffee-caramel: #b47a4d;
+    --coffee-light: #f5efe7;
+    --page-cream: #faf8f4;
+    --muted: #71675e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--page-cream);
+    color: #29251f;
+}
+
+/* HEADER */
+.navbar {
+    background: white;
+    border-bottom: 1px solid #e8e1d8;
+    padding: 12px 0;
+}
+
+.navbar-brand img {
+    height: 85px;
+    width: auto;
+}
+
+.navbar-nav .nav-link {
+    color: #30271f;
+    font-weight: 600;
+    margin: 0 12px;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+    color: var(--coffee-caramel);
+}
+
+/* HERO */
+.hero {
+    padding: 90px 0;
+    color: white;
+    background:
+      linear-gradient(90deg, rgba(35,23,16,.91), rgba(56,39,29,.66)),
+      url("https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1800&q=85") center/cover;
+}
+
+.eyebrow {
+    color: #d8a77d;
+    font-size: .78rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    max-width: 760px;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 15px 0 20px;
+}
+
+.hero p {
+    max-width: 650px;
+    color: #f0e5dc;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.btn-coffee {
+    display: inline-block;
+    padding: 12px 25px;
+    background: var(--coffee-caramel);
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.btn-coffee:hover {
+    background: #d19a6d;
+    color: white;
+}
+
+/* GENERAL SECTIONS */
+.section-padding { padding: 75px 0; }
+
+.section-kicker {
+    color: var(--coffee-caramel);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.section-title {
+    color: var(--coffee-dark);
+    font-weight: 800;
+    font-size: clamp(1.9rem, 3vw, 2.7rem);
+}
+
+.section-intro {
+    max-width: 680px;
+    margin: auto;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* COFFEE COLLECTION */
+.collection-section { background: white; }
+
+
+
+
+.coffee-card {
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid #eee6df;
+    border-radius: 15px;
+    background: white;
+    box-shadow: 0 5px 20px rgba(49,33,22,.05);
+    transition: .3s;
+}
+
+.coffee-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 14px 32px rgba(49,33,22,.12);
+}
+
+.coffee-card img {
+    width: 100%;
+    height: 225px;
+    object-fit: cover;
+}
+
+.coffee-card-body { padding: 23px; }
+
+.coffee-card h3 {
+    color: var(--coffee-dark);
+    font-weight: bold;
+    font-size: 1.35rem;
+}
+
+.coffee-card p {
+    color: var(--muted);
+    line-height: 1.65;
+}
+
+.coffee-tag {
+    display: inline-block;
+    padding: 5px 10px;
+    margin: 3px;
+    border-radius: 30px;
+    background: var(--coffee-light);
+    color: var(--coffee-brown);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.intensity { color: var(--coffee-caramel); }
+
+.favourite-btn {
+    border: none;
+    background: transparent;
+    color: #8b8179;
+    font-size: 22px;
+}
+
+.favourite-btn.is-favourite { color: #a84336; }
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 9px;
+}
+
+.btn-outline-coffee {
+    border: 1px solid var(--coffee-brown);
+    color: var(--coffee-brown);
+    border-radius: 6px;
+    padding: 10px 18px;
+    font-weight: bold;
+}
+
+.btn-outline-coffee:hover,
+.btn-outline-coffee.active {
+    background: var(--coffee-brown);
+    color: white;
+}
+
+.search-box {
+    max-width: 390px;
+    margin: auto;
+}
+
+/* COFFEE FINDER */
+.finder-section { background: var(--coffee-light); }
+
+.finder-panel {
+    max-width: 900px;
+    margin: auto;
+    padding: 35px;
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 10px 35px rgba(49,33,22,.07);
+}
+
+.finder-label {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--coffee-dark);
+    font-weight: bold;
+}
+
+.finder-panel .form-select {
+    min-height: 48px;
+    border-color: #e6d9cc;
+}
+
+#recommendation {
+    display: none;
+    margin-top: 25px;
+    padding: 22px;
+    border-left: 4px solid var(--coffee-caramel);
+    border-radius: 8px;
+    background: #fbf6f0;
+}
+
+#recommendation.show { display: block; }
+
+/* FLAVOUR GUIDE */
+.flavour-card {
+    height: 100%;
+    padding: 28px 20px;
+    text-align: center;
+    border: 1px solid #eee4da;
+    border-radius: 13px;
+    background: white;
+    transition: .3s;
+}
+
+.flavour-card:hover { transform: translateY(-5px); }
+
+.flavour-icon {
+    display: inline-grid;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 15px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--coffee-light);
+    font-size: 28px;
+}
+
+.flavour-card h3 {
+    color: var(--coffee-brown);
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.flavour-card p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+/* BREWING METHODS */
+.brewing-section { background: white; }
+
+.brew-card {
+    height: 100%;
+    padding: 26px;
+    border-radius: 13px;
+    background: var(--page-cream);
+    border: 1px solid #eee4da;
+}
+
+.brew-number {
+    color: #c79a75;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.brew-card h3 {
+    color: var(--coffee-brown);
+    font-weight: bold;
+}
+
+.brew-card p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* CONTACT BANNER */
+.closing-banner {
+    padding: 55px 25px;
+    border-radius: 16px;
+    text-align: center;
+    color: white;
+    background: var(--coffee-dark);
+}
+
+.closing-banner p { color: #e5d8cd; }
+
+/* FOOTER */
+footer {
+    background: #211811;
+    color: white;
+    padding: 30px 0;
+    text-align: center;
+}
+
+footer a {
+    color: #d5a477;
+    text-decoration: none;
+}
+
+footer a:hover { color: white; }
+
+@media(max-width:768px) {
+    .hero { padding: 65px 0; }
+    .section-padding { padding: 55px 0; }
+    .navbar-brand img { height: 65px; }
+    .coffee-card img { height: 210px; }
+    .finder-panel { padding: 22px; }
+}
+</style>
+</head>
+
+<body>
+     <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+
+            <a class="navbar-brand" href="./index.html">
+                <img src="./images/beans-logo.png" alt="Beans and Brew Logo">
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="./index.html">HOME</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="./about.html">ABOUT US</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="./services.html">SERVICES</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="./explore.html">EXPLORE OUR COFFEES</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="./contact.html">CONTACT</a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+<!-- HERO -->
+<header class="hero">
+<div class="container">
+<span class="eyebrow">A WORLD OF FLAVOUR IN EVERY CUP</span>
+<h1>Find the coffee that feels like yours.</h1>
+<p>From rich and comforting to bright and refreshing, discover carefully selected coffee blends and find a new favourite with Beans and Brew.</p>
+<a href="#coffeeCollection" class="btn-coffee">
+Discover our coffees <i class="bi bi-arrow-down-right"></i>
+</a>
+</div>
+</header>
+
+<!-- COFFEE COLLECTION -->
+<section class="collection-section section-padding" id="coffeeCollection">
+<div class="container">
+
+<div class="text-center mb-4">
+<span class="section-kicker">THE COLLECTION</span>
+<h2 class="section-title mt-2">Meet Your Next Favourite</h2>
+<p class="section-intro">
+Explore our signature house blends. Use the filters to find a coffee by its flavour character or search for a blend by name.
+</p>
+</div>
+
+<div class="search-box mb-4">
+<input type="search" id="coffeeSearch" class="form-control"
+placeholder="Search coffee or flavour..." aria-label="Search coffees">
+</div>
+
+<div class="filter-bar mb-4">
+<button class="btn btn-outline-coffee active" data-filter="all">All coffees</button>
+<button class="btn btn-outline-coffee" data-filter="chocolate">Chocolatey</button>
+<button class="btn btn-outline-coffee" data-filter="fruity">Fruity</button>
+<button class="btn btn-outline-coffee" data-filter="nutty">Nutty</button>
+<button class="btn btn-outline-coffee" data-filter="favourites">
+<i class="bi bi-heart-fill"></i> Favourites
+</button>
+</div>
+
+<div class="row g-4" id="coffeeGrid"></div>
+
+<p id="emptyMessage" class="text-center text-muted mt-4" hidden>
+No coffees match your search. Try another filter.
+</p>
+
+<p class="small text-muted text-center mt-4">
+Sample descriptions: update these to match your actual coffee products.
+</p>
+
+</div>
+</section>
+
+<!-- INTERACTIVE COFFEE QUIZ -->
+<section class="finder-section section-padding" id="coffeeFinder">
+<div class="container">
+
+<div class="text-center mb-5">
+<span class="section-kicker">A LITTLE HELP FROM US</span>
+<h2 class="section-title mt-2">Find Your Perfect Coffee</h2>
+<p class="section-intro">
+Tell us what you enjoy and let our coffee finder suggest a blend for you.
+</p>
+</div>
+
+<div class="finder-panel">
+<form id="coffeeQuiz">
+<div class="row g-4">
+
+<div class="col-md-6">
+<label class="finder-label" for="taste">1. Which flavour sounds best?</label>
+<select class="form-select" id="taste" required>
+<option value="">Choose a flavour</option>
+<option value="chocolate">Chocolate and cocoa</option>
+<option value="fruity">Fruity and bright</option>
+<option value="nutty">Nutty and smooth</option>
+<option value="caramel">Sweet caramel</option>
+</select>
+</div>
+
+<div class="col-md-6">
+<label class="finder-label" for="strength">2. How strong do you like your coffee?</label>
+<select class="form-select" id="strength" required>
+<option value="">Choose intensity</option>
+<option value="mild">Mild and gentle</option>
+<option value="medium">Balanced</option>
+<option value="strong">Bold and intense</option>
+</select>
+</div>
+
+<div class="col-md-6">
+<label class="finder-label" for="method">3. How do you brew your coffee?</label>
+<select class="form-select" id="method" required>
+<option value="">Choose a brewing method</option>
+<option value="espresso">Espresso</option>
+<option value="v60">V60 pour over</option>
+<option value="french">French Press</option>
+<option value="cold">Cold Brew</option>
+<option value="any">I enjoy them all</option>
+</select>
+</div>
+
+<div class="col-md-6 d-flex align-items-end">
+<button class="btn-coffee w-100" type="submit">
+Find my coffee <i class="bi bi-stars"></i>
+</button>
+</div>
+
+</div>
+</form>
+
+<div id="recommendation" aria-live="polite">
+<span class="section-kicker">YOUR COFFEE MATCH</span>
+<h3 id="recommendationName" class="mt-2"></h3>
+<p id="recommendationText"></p>
+<button type="button" class="btn btn-outline-coffee" id="showMatch">
+Show this coffee
+</button>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- FLAVOUR GUIDE -->
+<section class="section-padding">
+<div class="container">
+
+<div class="text-center mb-5">
+<span class="section-kicker">GET TO KNOW YOUR CUP</span>
+<h2 class="section-title mt-2">A Guide to Coffee Flavours</h2>
+<p class="section-intro">
+Every coffee has its own personality. Discover some of the flavours you may find in your cup.
+</p>
+</div>
+
+<div class="row g-4">
+
+<div class="col-6 col-lg-3">
+<div class="flavour-card">
+<div class="flavour-icon">🍫</div>
+<h3>Chocolatey</h3>
+<p>Comforting cocoa, dark chocolate and rich sweetness.</p>
+</div>
+</div>
+
+<div class="col-6 col-lg-3">
+<div class="flavour-card">
+<div class="flavour-icon">🍊</div>
+<h3>Fruity</h3>
+<p>Bright citrus, berry-like notes and lively character.</p>
+</div>
+</div>
+
+<div class="col-6 col-lg-3">
+<div class="flavour-card">
+<div class="flavour-icon">🌰</div>
+<h3>Nutty</h3>
+<p>Gentle roasted nuts, toasted flavours and smoothness.</p>
+</div>
+</div>
+
+<div class="col-6 col-lg-3">
+<div class="flavour-card">
+<div class="flavour-icon">🍯</div>
+<h3>Caramel</h3>
+<p>Soft sweetness, caramel and a rounded finish.</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- BREWING METHODS -->
+<section class="brewing-section section-padding">
+<div class="container">
+
+<div class="text-center mb-5">
+<span class="section-kicker">MAKE IT YOUR WAY</span>
+<h2 class="section-title mt-2">Choose Your Brewing Style</h2>
+<p class="section-intro">
+The brewing method changes the way your coffee tastes. Which experience will you try next?
+</p>
+</div>
+
+<div class="row g-4">
+
+<div class="col-md-6 col-lg-3">
+<div class="brew-card">
+<span class="brew-number">01 / POUR OVER</span>
+<h3 class="mt-3">V60</h3>
+<p>A clean, delicate cup that lets subtle aromas and bright flavours shine.</p>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-3">
+<div class="brew-card">
+<span class="brew-number">02 / SLOW STEEP</span>
+<h3 class="mt-3">Cold Brew</h3>
+<p>Slowly steeped in cold water for a smooth, refreshing coffee experience.</p>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-3">
+<div class="brew-card">
+<span class="brew-number">03 / IMMERSION</span>
+<h3 class="mt-3">French Press</h3>
+<p>A full-bodied brew with a rich texture and comforting depth of flavour.</p>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-3">
+<div class="brew-card">
+<span class="brew-number">04 / PRESSURE</span>
+<h3 class="mt-3">Espresso</h3>
+<p>A concentrated, intense cup with a rich aroma and beautiful crema.</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- CONTACT BANNER -->
+<section class="container pb-5">
+<div class="closing-banner">
+<span class="eyebrow">YOUR COFFEE JOURNEY STARTS HERE</span>
+<h2 class="fw-bold mt-3">Good days begin with good coffee.</h2>
+<p class="mt-3 mb-4">
+Have questions about our blends or wholesale coffee supply? We'd love to hear from you.
+</p>
+<a href="./contact.html" class="btn-coffee">
+Get in touch <i class="bi bi-arrow-right"></i>
+</a>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+<h5 class="mb-2">Beans and Brew</h5>
+<p class="mb-2">Quality Coffee. Exceptional Taste.</p>
+<p class="mb-0">
+Contact:
+<a href="mailto:beansandbrew@gmail.com">beansandbrew@gmail.com</a>
+</p>
+<p class="mt-3 mb-0">&copy; 2026 Beans and Brew. All Rights Reserved.</p>
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// COFFEE COLLECTION DATA
+// Replace the sample descriptions and notes with your real products.
+
+const coffees = [
+{
+id: "respecto",
+name: "Respecto",
+description: "A welcoming everyday blend with a comforting, rounded character.",
+notes: ["chocolate", "caramel"],
+intensity: 2,
+strength: "medium",
+methods: ["espresso", "french"],
+image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85"
+},
+{
+id: "lab",
+name: "Lab",
+description: "A bright and expressive blend for coffee drinkers who enjoy exploring lively flavours.",
+notes: ["fruity"],
+intensity: 1,
+strength: "mild",
+methods: ["v60", "cold"],
+image: "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=900&q=85"
+},
+{
+id: "extra",
+name: "Extra",
+description: "A bold blend with a deeper profile for those who enjoy intense coffee.",
+notes: ["chocolate", "nutty"],
+intensity: 3,
+strength: "strong",
+methods: ["espresso", "french"],
+image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=85"
+},
+{
+id: "master",
+name: "Master",
+description: "A smooth and balanced blend with gentle sweetness and an easy-drinking character.",
+notes: ["nutty", "caramel"],
+intensity: 2,
+strength: "medium",
+methods: ["v60", "cold", "french"],
+image: "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=900&q=85"
+}
+];
+
+const coffeeGrid = document.getElementById("coffeeGrid");
+const searchInput = document.getElementById("coffeeSearch");
+const emptyMessage = document.getElementById("emptyMessage");
+const filterButtons = document.querySelectorAll("[data-filter]");
+
+const favourites = new Set();
+let activeFilter = "all";
+
+const methodNames = {
+    espresso: "Espresso",
+    v60: "V60",
+    french: "French Press",
+    cold: "Cold Brew"
+};
+
+// DISPLAY COFFEE CARDS
+function renderCoffees() {
+    const searchTerm = searchInput.value.trim().toLowerCase();
+
+    const visibleCoffees = coffees.filter(coffee => {
+        const searchableText = [
+            coffee.name,
+            coffee.description,
+            ...coffee.notes,
+            ...coffee.methods
+        ].join(" ").toLowerCase();
+
+        const matchesSearch = searchableText.includes(searchTerm);
+
+        const matchesFilter =
+            activeFilter === "all" ||
+            (activeFilter === "favourites" && favourites.has(coffee.id)) ||
+            coffee.notes.includes(activeFilter);
+
+        return matchesSearch && matchesFilter;
+    });
+
+    coffeeGrid.innerHTML = visibleCoffees.map(coffee => {
+        const isFavourite = favourites.has(coffee.id);
+        const stars = "●".repeat(coffee.intensity) +
+                      "○".repeat(3 - coffee.intensity);
+
+        return `
+        <div class="col-md-6 col-lg-3">
+          <article class="coffee-card">
+            <img src="${coffee.image}" alt="${coffee.name} coffee" loading="lazy">
+
+            <div class="coffee-card-body">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="coffee-tag">House blend</span>
+
+                <button class="favourite-btn ${isFavourite ? "is-favourite" : ""}"
+                  type="button" data-favourite="${coffee.id}"
+                  aria-label="Toggle ${coffee.name} favourite"
+                  aria-pressed="${isFavourite}">
+                  <i class="bi ${isFavourite ? "bi-heart-fill" : "bi-heart"}"></i>
+                </button>
+              </div>
+
+              <h3>${coffee.name}</h3>
+              <p>${coffee.description}</p>
+
+              <div class="mb-2">
+                ${coffee.notes.map(note =>
+                    `<span class="coffee-tag">${note}</span>`
+                ).join("")}
+              </div>
+
+              <div class="small mb-2">
+                <strong>Intensity:</strong>
+                <span class="intensity">${stars}</span>
+              </div>
+
+              <div class="small text-muted">
+                <strong>Try with:</strong>
+                ${coffee.methods.map(method => methodNames[method]).join(", ")}
+              </div>
+            </div>
+          </article>
+        </div>`;
+    }).join("");
+
+    emptyMessage.hidden = visibleCoffees.length !== 0;
+}
+
+// SEARCH
+searchInput.addEventListener("input", renderCoffees);
+
+// FILTER BUTTONS
+filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+
+        filterButtons.forEach(item =>
+            item.classList.toggle("active", item === button)
+        );
+
+        renderCoffees();
+    });
+});
+
+// FAVOURITES
+coffeeGrid.addEventListener("click", event => {
+    const button = event.target.closest("[data-favourite]");
+    if (!button) return;
+
+    const coffeeId = button.dataset.favourite;
+
+    if (favourites.has(coffeeId)) {
+        favourites.delete(coffeeId);
+    } else {
+        favourites.add(coffeeId);
+    }
+
+    renderCoffees();
+});
+
+// INTERACTIVE COFFEE QUIZ
+document.getElementById("coffeeQuiz").addEventListener("submit", event => {
+    event.preventDefault();
+
+    const taste = document.getElementById("taste").value;
+    const strength = document.getElementById("strength").value;
+    const method = document.getElementById("method").value;
+
+    if (!taste || !strength || !method) return;
+
+    const ranked = coffees.map(coffee => {
+        let score = 0;
+
+        if (coffee.notes.includes(taste)) score += 3;
+        if (coffee.strength === strength) score += 2;
+        if (method === "any" || coffee.methods.includes(method)) score += 2;
+
+        return { coffee, score };
+    }).sort((a, b) => b.score - a.score);
+
+    const match = ranked[0].coffee;
+
+    document.getElementById("recommendationName").textContent = match.name;
+
+    document.getElementById("recommendationText").textContent =
+        `${match.description} Try it with ${match.methods.map(item => methodNames[item]).join(", ")}.`;
+
+    document.getElementById("showMatch").dataset.match = match.id;
+
+    const recommendation = document.getElementById("recommendation");
+    recommendation.classList.add("show");
+
+    recommendation.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
+});
+
+// SHOW RECOMMENDED COFFEE
+document.getElementById("showMatch").addEventListener("click", event => {
+    const matchId = event.currentTarget.dataset.match;
+    const match = coffees.find(coffee => coffee.id === matchId);
+
+    if (!match) return;
+
+    activeFilter = "all";
+    searchInput.value = match.name;
+
+    filterButtons.forEach(button => {
+        button.classList.toggle("active", button.dataset.filter === "all");
+    });
+
+    renderCoffees();
+
+    document.getElementById("coffeeCollection").scrollIntoView({
+        behavior: "smooth"
+    });
+});
+
+// INITIAL DISPLAY
+renderCoffees();
+</script>
+
+</body>
+</html>
