@@ -62,9 +62,11 @@
         }
 
         .side-image {
+            display: block;
             width: 100%;
-            height: 450px;
-            object-fit: cover;
+            height: auto;
+            max-height: 500px;
+            object-fit: contain;
             border-radius: 18px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.12);
         }
@@ -269,7 +271,6 @@
 
                     </div>
 
-                    <!-- SIGNATURE BLENDS -->
                     <div class="house-blends">
 
                         <h2>Signature House Blends</h2>
@@ -292,9 +293,9 @@
                 <div class="col-lg-5">
 
                     <img
-                        src="./images/menus-roast.png.jpg"
+                        src="./images/menu-roast.png.jpg"
                         alt="Beans and Brew Coffee Blends"
-                        class="side-image"
+                        class="side-image img-fluid"
                     >
 
                 </div>
@@ -393,9 +394,10 @@
 }
 
 .coffee-main-image {
+    display:block;
+    max-width: 100%;
     width: 100%;
-    height: 520px;
-    object-fit: cover;
+    height: auto;
     border-radius: 18px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.12);
 }
