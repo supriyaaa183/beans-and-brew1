@@ -27,29 +27,6 @@ body {
     color: #29251f;
 }
 
-/* HEADER */
-.navbar {
-    background: white;
-    border-bottom: 1px solid #e8e1d8;
-    padding: 12px 0;
-}
-
-.navbar-brand img {
-    height: 85px;
-    width: auto;
-}
-
-.navbar-nav .nav-link {
-    color: #30271f;
-    font-weight: 600;
-    margin: 0 12px;
-}
-
-.navbar-nav .nav-link:hover,
-.navbar-nav .nav-link.active {
-    color: var(--coffee-caramel);
-}
-
 /* HERO */
 .hero {
     padding: 90px 0;
@@ -336,20 +313,18 @@ footer a:hover { color: white; }
 @media(max-width:768px) {
     .hero { padding: 65px 0; }
     .section-padding { padding: 55px 0; }
-    .navbar-brand img { height: 65px; }
     .coffee-card img { height: 210px; }
     .finder-panel { padding: 22px; }
 }
 </style>
+<link rel="stylesheet" href="./site-header.css">
 </head>
 
 <body>
-     <nav class="navbar navbar-expand-lg sticky-top">
+     <nav class="navbar navbar-expand-lg sticky-top site-navbar">
         <div class="container">
 
-            <a class="navbar-brand" href="./index.html">
-                <img src="./images/beans-logo.png" alt="Beans and Brew Logo">
-            </a>
+            <a class="navbar-brand" href="./index.html">Beans and Brew</a>
 
             <button class="navbar-toggler" type="button"
                 data-bs-toggle="collapse"
@@ -363,25 +338,11 @@ footer a:hover { color: white; }
             <div class="collapse navbar-collapse" id="mainNavbar">
                 <ul class="navbar-nav ms-auto align-items-lg-center">
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="./index.html">HOME</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="./about.html">ABOUT US</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="./services.html">SERVICES</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="./explore.html">EXPLORE OUR COFFEES</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="./contact.html">CONTACT</a>
-                    </li>
+                    <li class="nav-item"><a class="nav-link" href="./index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="./explore.html" aria-current="page">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./contact.html">Contact</a></li>
 
                 </ul>
             </div>
